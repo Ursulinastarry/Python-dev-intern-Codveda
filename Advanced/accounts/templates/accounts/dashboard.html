@@ -1,0 +1,15 @@
+<h1>Dashboard</h1>
+
+<p>Welcome, {{ request.user.username }}</p>
+
+{% if request.user.is_staff %}
+  <p>You are an admin.</p>
+  <a href="{% url 'admin_only' %}">Admin only page</a>
+{% else %}
+  <p>You are a regular user.</p>
+{% endif %}
+
+<form method="post" action="{% url 'logout' %}">
+  {% csrf_token %}
+  <button type="submit">Logout</button>
+</form>
